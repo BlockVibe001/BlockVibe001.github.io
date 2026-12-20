@@ -5,6 +5,7 @@
   var GITHUB_URL = 'https://github.com/BlockVibe001/cm-launcher/releases/download/v1.0.97/nebula-launcher-setup-1.0.97.exe';
   var GITHUB_LATEST = 'https://github.com/BlockVibe001/cm-launcher/releases/latest';
   var FILE_NAME = 'nebula-launcher-setup-1.0.97.exe';
+  var CDN_FILE = 'nebula-launcher-setup-1.0.97.exe';
   var EXPECTED_SIZE = 405330023;
   var CHUNK_SIZE = 8 * 1024 * 1024;
   var WORKERS = 8;
@@ -297,6 +298,9 @@
     links.forEach(function (a) {
       a.addEventListener('click', function (e) {
         if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        var targetHref = a.href || '';
+        // 高速节点只缓存了 CDN_FILE 指定版本；其他版本放行，走浏览器原生 GitHub 下载，避免下到旧包
+        if (targetHref.indexOf(CDN_FILE) === -1) return;
         // 始终跟着当前页面上的版本走，后面换 1.0.96 / 1.0.97 不用再改脚本
         GITHUB_URL = a.href || GITHUB_URL;
         FILE_NAME = decodeURIComponent((a.href || '').split('/').pop()) || FILE_NAME;
